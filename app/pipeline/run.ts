@@ -1,13 +1,13 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { buildData } from './build';
+import { ensurePinnedData } from './pinnedData';
 
 const OUT_DIR = 'public/data';
 const ifMissing = process.argv.includes('--if-missing');
 
 async function main() {
-  if (ifMissing && process.env.REFRESH_DATA !== '1' && existsSync(join(OUT_DIR, 'meta.json'))) {
-    console.log(`${OUT_DIR}/meta.json exists, skipping the data pull. Set REFRESH_DATA=1 to refresh.`);
+  if (ifMissing) {
+    const release = ensurePinnedData(OUT_DIR);
+    console.log(`Verified pinned snapshot ${release.date}: ${release.fileCount} files, ${release.complexCount} complexes, ${release.caseCount} complaints, SHA256 ${release.combinedSha256}`);
     return;
   }
   const started = Date.now();

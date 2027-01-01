@@ -37,6 +37,7 @@ import { Glass } from "./Glass";
 import { InViewBar } from "./InViewBar";
 import { IntroSearch } from "./IntroSearch";
 import { Notice } from "./Notice";
+import { historicalCoverageWarning } from "@/domain/coverage";
 
 // MapLibre needs the browser, so the map is left out of the prerendered HTML.
 const BuildingMap = dynamic(
@@ -431,6 +432,7 @@ export function Finder({
           view={view}
           periodStarts={meta.periodStarts}
           spread={meta.spread}
+          coverageWarning={historicalCoverageWarning(meta.pulledAt)}
           onClose={clearSelection}
         />
       )}
