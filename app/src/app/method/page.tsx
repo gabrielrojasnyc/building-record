@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatCount } from "@/domain/format";
+import { historicalCoverageWarning } from "@/domain/coverage";
 import {
   CATEGORY_BUTTON_LABEL,
   CATEGORY_LABEL,
@@ -226,6 +227,7 @@ function PhraseTable() {
 
 export default async function MethodPage() {
   const meta = await readDataFile<Meta>("meta.json");
+  const coverage = historicalCoverageWarning(meta.pulledAt);
   const unmatchedPercent = Math.round(meta.unmatchedCaseShare * 100);
   const comeWithCases = phrasesThatComeWithCases(meta);
 
@@ -258,6 +260,13 @@ export default async function MethodPage() {
             has something to try, and the full rules are folded under it.
           </p>
         </Glass>
+        {coverage && <Glass as="section" id="historical-coverage" aria-labelledby="historical-coverage-heading" className="rounded-[28px] p-[22px] text-[15px] leading-[1.6] text-deep phone:px-[18px]">
+          <h2 id="historical-coverage-heading" className="font-display text-[26px] leading-tight">Historical coverage: January 1, 2027</h2>
+          <p className="mt-2 font-semibold">{coverage}</p>
+          <p className="mt-2">The current City of Austin snapshot has {formatCount(meta.complexCount)} apartment complexes and {formatCount(meta.caseCount)} nonduplicate complaints assigned to those complexes in the rolling three-year window. There are 158 historical source records on retired or unmatched parcel identifiers, including 3 marked duplicate. The remaining 155 are excluded from these current counts. They are not a verified count of missing apartment complaints.</p>
+          <p className="mt-2">The November 15, 2026 snapshot and original historical records are preserved separately for audit. Some old parcel identifiers may have been combined or replaced, but no official mapping to their successors was verified. We have not attributed ambiguous cases to current properties. The change in totals is not a like-for-like trend or evidence that a property became safer.</p>
+          <p className="mt-2">The separate share of city complaints with no parcel number, discussed below, does not measure this gap.</p>
+        </Glass>}
       </div>
 
       {/* The rules are written here, on the server, and handed to the steps that fold them. */}

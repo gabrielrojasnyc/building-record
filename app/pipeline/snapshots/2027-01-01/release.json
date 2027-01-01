@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-01",
+  "fileCount": 2453,
+  "combinedSha256": "476a4328aaec93d822ce0a38f4db75fbc7f7efd72f1306306d40b378dbec6df5",
+  "archiveSha256": "e882bac903fcd008ad7941193400acf99b3acbfd7267e7384a6847f867ae80b4",
+  "archiveParts": [
+    {
+      "name": "data-01.json.gz.part",
+      "sha256": "bffea10fdd693d0ce20e01ea46a5db7067e67157bf2ef2e5d8c509c0d5268597"
+    },
+    {
+      "name": "data-02.json.gz.part",
+      "sha256": "d819b2da575c0a125d585137cf5cffb344f3eab8e0fe9184cccbfe21a47ed601"
+    }
+  ],
+  "complexCount": 2451,
+  "caseCount": 15893
+}

@@ -47,6 +47,8 @@ export type BuildingPanelProps = Placement & {
   periodStarts: Meta["periodStarts"];
   /** From the data's meta: how complaint counts spread across the city, for the line under the lead figure. */
   spread: Meta["spread"];
+  /** A snapshot-specific caveat about current count coverage, visible by the lead figure. */
+  coverageWarning?: string;
   fetchImpl?: typeof fetch;
 };
 
@@ -229,6 +231,7 @@ export function BuildingPanel(props: BuildingPanelProps) {
               />
             )}
             <LeadFigure complex={complex} period={view.period} />
+            {props.coverageWarning && <p className="mt-2 text-[12.5px] leading-normal text-deep">{props.coverageWarning} <Link href="/method#historical-coverage" className="underline">Coverage details</Link></p>}
             <p className="mt-3 text-[12.5px] leading-normal text-pretty text-steel">
               {spreadSentence(props.spread[view.period], view.period)}
             </p>

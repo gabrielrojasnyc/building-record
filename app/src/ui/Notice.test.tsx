@@ -32,3 +32,11 @@ it("says the site is not official, gives the pull date and links to the method p
   expect(screen.getByText(/Data pulled November 14, 2026/)).toBeVisible();
   expect(screen.getByRole("link", { name: "Method and sources" })).toHaveAttribute("href", "/method");
 });
+
+it("explains January 1 historical coverage beside the counts but does not claim it for other snapshots", () => {
+  const {rerender} = render(<Notice meta={{...meta, pulledAt: "2027-01-01"}} />);
+  expect(screen.getByText(/Current totals exclude 155 unassigned historical source cases/)).toBeVisible();
+  expect(screen.getByRole("link", {name: "Coverage details"})).toHaveAttribute("href", "/method#historical-coverage");
+  rerender(<Notice meta={meta} />);
+  expect(screen.queryByText(/Current totals exclude 155/)).not.toBeInTheDocument();
+});

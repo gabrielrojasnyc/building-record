@@ -6,6 +6,7 @@ import { countFor, DEFAULT_VIEW, type View } from "@/domain/query";
 import type { BuildingDetail, Complex, Meta } from "@/domain/types";
 import { BuildingPanel } from "@/ui/BuildingPanel";
 import { Notice } from "@/ui/Notice";
+import { historicalCoverageWarning } from "@/domain/coverage";
 import { readDataFile } from "../../dataFiles";
 
 /**
@@ -87,6 +88,7 @@ export default async function BuildingPage({
           view={FULL_RECORD}
           periodStarts={meta.periodStarts}
           spread={meta.spread}
+          coverageWarning={historicalCoverageWarning(meta.pulledAt)}
         />
       </div>
       {/* Outside the reading column, so the notice keeps to one line wherever the screen allows. */}

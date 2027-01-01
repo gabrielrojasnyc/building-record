@@ -4,7 +4,7 @@ Austin apartments, seen through the city's own complaint files.
 
 **Live:** https://building-record-ecru.vercel.app
 
-Pick an area on the map, or search an address or a building's name, and read what the City of Austin has on file for that apartment complex: how many code complaints it had in the last 12 months, 2 years and 3 years, what the city found, what is still open, and what the complaints were about. Each of the 2,496 complexes the city classifies as apartments has a record.
+Pick an area on the map, or search an address or a building's name, and read what the City of Austin has on file for that apartment complex: how many code complaints it had in the last 12 months, 2 years and 3 years, what the city found, what is still open, and what the complaints were about. The January 1, 2027 snapshot contains 2,451 apartment complexes. Read the [method and historical coverage note](https://building-record-ecru.vercel.app/method#historical-coverage) before comparing counts with earlier snapshots.
 
 This is not an official City of Austin site.
 
@@ -43,7 +43,7 @@ npm run data     # pulls the city's data and writes app/public/data
 npm run dev      # http://localhost:3000
 ```
 
-`npm run build` pulls the data first if it is missing. There is no database: the pull writes static files, and the site is built from them.
+`npm run build` verifies and materializes the pinned January 1, 2027 release snapshot. The release has 2,453 files and SHA256 `476a4328aaec93d822ce0a38f4db75fbc7f7efd72f1306306d40b378dbec6df5` over its sorted file-hash manifest. It stops if an existing data directory differs. Preserve old data separately and use a fresh worktree for a new build. To research a future refresh, run `npm run data` in a separate staging worktree, reconcile coverage, and prepare a new reviewed release snapshot; never replace current public data by an unreviewed live data pull. There is no database.
 
 ```bash
 npm test         # unit tests
@@ -52,7 +52,7 @@ npm run e2e      # browser tests, at desktop and phone sizes
 
 ## How it is laid out
 
-- `app/pipeline`: pulls and joins the city's datasets at build time.
+- `app/pipeline`: pulls and joins the city's datasets for staged refreshes, and verifies the pinned release at build time.
 - `app/src/domain`: the rules. Outcomes, periods, and the sentences of a record.
 - `app/src/ui` and `app/src/map`: the screen and the map.
 - `app/AGENTS.md`: where the app's state lives, for whoever works on the code next.
